@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FFF9F6;
+  --color-blush: #F5E1E4;
+  --color-rose: #D99AA5;
+  --color-gold: #C6A16B;
+  --color-sage: #AAB7A0;
+  --color-charcoal: #493B3D;
+  --color-pure: #FFFFFF;
+  --color-neutral-warm: #F9F2EE;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FFF9F6;
+    color: #493B3D;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle section reveal transitions */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Subtle champagne hairline divider */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 161, 107, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #C6A16B;
+  outline-offset: 3px;
+}
+
+/* Portrait / narrow hero stage framing */
+.hero-portrait-only {
+  display: none;
+}
+
+.hero-stage-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-aspect-ratio: 3/2) {
+  .hero-portrait-only {
+    display: flex;
+  }
+
+  .hero-stage-frame {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
